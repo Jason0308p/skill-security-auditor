@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-security-auditor"
+version = "0.1.0"
+description = "Statically audit AI skills, MCP servers, and packages before installation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Jeremy"}]
+dependencies = []
+
+[project.scripts]
+skill-security-auditor = "skill_security_auditor.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/skill-security-auditor/skill" = ["skills/skill-security-auditor/SKILL.md"]
